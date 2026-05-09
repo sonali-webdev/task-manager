@@ -9,7 +9,10 @@ const app = express();
 
 app.use(
   cors({
-    origin: ["http://localhost:3000", /\.vercel\.app$/],
+    origin: [
+      "http://localhost:3000",
+      "https://task-manager-kappa-five-98.vercel.app",
+    ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   }),
