@@ -1,0 +1,213 @@
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.dashboard-header h1 {
+  font-size: 1.6rem;
+  color: #2c3e50;
+}
+
+.dashboard-header p {
+  color: #7f8c8d;
+  margin-top: 4px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ── Stats Grid ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border-left: 4px solid #ddd;
+}
+
+.stat-card.total      { border-left-color: #3498db; }
+.stat-card.pending    { border-left-color: #e67e22; }
+.stat-card.inprogress { border-left-color: #9b59b6; }
+.stat-card.completed  { border-left-color: #27ae60; }
+.stat-card.overdue    { border-left-color: #e74c3c; }
+.stat-card.projects   { border-left-color: #1abc9c; }
+
+.stat-icon { font-size: 2rem; }
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+}
+
+/* ── Dashboard Bottom ── */
+.dashboard-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Card ── */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-header h2 { color: #2c3e50; font-size: 1.1rem; }
+
+.view-all {
+  color: #3498db;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.view-all:hover { text-decoration: underline; }
+
+/* ── Task Mini List ── */
+.task-mini-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-mini-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.task-mini-item.overdue { background: #fdecea; }
+
+.task-mini-title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #2c3e50;
+}
+
+.task-mini-assignee {
+  font-size: 0.82rem;
+  color: #7f8c8d;
+}
+
+.task-mini-date {
+  font-size: 0.82rem;
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+/* ── Project Mini List ── */
+.project-mini-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-mini-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.project-mini-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.project-mini-members {
+  font-size: 0.82rem;
+  color: #7f8c8d;
+}
+
+/* ── Status Badges ── */
+.status-badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-badge.status-todo       { background: #ebf5fb; color: #3498db; }
+.status-badge.status-inprogress { background: #f5eef8; color: #9b59b6; }
+.status-badge.status-completed  { background: #eafaf1; color: #27ae60; }
+.status-badge.status-active     { background: #eafaf1; color: #27ae60; }
+.status-badge.status-archived   { background: #f2f3f4; color: #7f8c8d; }
+
+/* ── Priority Badges ── */
+.priority-badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.priority-badge.priority-high   { background: #fdecea; color: #e74c3c; }
+.priority-badge.priority-medium { background: #fef9e7; color: #f39c12; }
+.priority-badge.priority-low    { background: #eafaf1; color: #27ae60; }
+
+/* ── Overdue Section ── */
+.overdue-section h2 { color: #e74c3c; margin-bottom: 16px; }
+
+/* ── Empty State ── */
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .stats-grid       { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .task-mini-item   { flex-direction: column; align-items: flex-start; }
+}
